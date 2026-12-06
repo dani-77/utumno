@@ -1,5 +1,6 @@
 PREFIX := /usr
 SHAREDIR := $(PREFIX)/share/quickshell/utumno
+BINDIR := $(PREFIX)/bin
 
 .PHONY: install uninstall
 
@@ -11,7 +12,12 @@ install:
 		--exclude='.gitignore' \
 		--exclude='.claude' \
 		--exclude='Makefile' \
+		--exclude='/bin' \
 		./ $(DESTDIR)$(SHAREDIR)/
+	install -d $(DESTDIR)$(BINDIR)
+	sed 's|@SHAREDIR@|$(SHAREDIR)|' bin/utumno > $(DESTDIR)$(BINDIR)/utumno
+	chmod 755 $(DESTDIR)$(BINDIR)/utumno
 
 uninstall:
 	rm -rf $(DESTDIR)$(SHAREDIR)
+	rm -f $(DESTDIR)$(BINDIR)/utumno

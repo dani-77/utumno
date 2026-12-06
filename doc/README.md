@@ -130,7 +130,8 @@ instead of an inline `g` singleton:
   `XDG_RUNTIME_DIR`/`HOME` from `/proc/<pid>/environ`, so a cmus that outlived a logout
   is still reachable.
 - **`greeter/`** — native greetd greeter (standalone config root, started by greetd via
-  `greeter/assets/greet-dwl.sh` under a disposable dwl). Not loaded by `shell.qml`; see
+  `utumno greeter`, which runs `greeter/assets/greet-dwl.sh` to host it in a disposable
+  dwl). Not loaded by `shell.qml`; see
   [greeter/README.md](../greeter/README.md) for the manual setup.
 - **`HyprlandShortcuts.qml`** — Hyprland `GlobalShortcut` fallback (`quickshell:launcher`,
   `quickshell:session`, `quickshell:lock`, `quickshell:dashboard`), loaded only on Hyprland.
@@ -269,6 +270,7 @@ utumno/
 │   ├── Greeter.qml / GreeterSurface.qml / GreeterState.qml / GreeterBackdrop.qml
 │   ├── greetd-config.toml.example
 │   └── assets/greet-dwl.sh
+├── bin/utumno              # `utumno greeter`, the command greetd runs
 ├── HyprlandShortcuts.qml   # GlobalShortcut fallback, Hyprland only
 └── void/                   # Void Linux xbps-src packaging (see void/README.md)
 ```

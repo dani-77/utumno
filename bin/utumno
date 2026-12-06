@@ -1,0 +1,18 @@
+#!/bin/sh
+# utumno: commands for the utumno shell that need more than `qs -c utumno`.
+set -eu
+
+share="@SHAREDIR@"
+
+case "${1:-}" in
+    greeter)
+        # Run by greetd as its greeter user: greet-dwl.sh hosts the login
+        # screen in a throwaway dwl that quits with it.
+        [ -f "$share/greeter/shell.qml" ] || { printf '%s\n' 'utumno greeter is not installed.' >&2; exit 1; }
+        GREETER_PATH="$share/greeter" exec "$share/greeter/assets/greet-dwl.sh"
+        ;;
+    *)
+        printf '%s\n' 'Usage: utumno greeter' >&2
+        exit 2
+        ;;
+esac

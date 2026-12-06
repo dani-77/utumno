@@ -1,11 +1,12 @@
 # Example /etc/greetd/config.toml for the utumno greeter.
 #
-# Adjust `vt` to whichever VT your system boots to (1 is typical), and
-# make sure the wrapper script below has been deployed and is executable.
+# Adjust `vt` to a VT with no getty on it (Void Linux uses 7), and `user`
+# to the account your greetd package runs greeters as: _greeter on Void
+# Linux, greeter on Arch Linux.
 
 [terminal]
 vt = 1
 
 [default_session]
 user = "greeter"
-command = "/etc/greetd/utumno/greet-dwl.sh"
+command = "utumno greeter"
