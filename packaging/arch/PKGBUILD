@@ -23,7 +23,7 @@ optdepends=(
   'screen: start cmus headless from the dashboard (if tmux is missing)'
   'xdg-user-dirs: music picker follows XDG_MUSIC_DIR'
   'greetd: native login greeter (greeter/, set up manually)'
-  'dwl: compositor hosting the greeter (greeter/assets/greet-dwl.sh)'
+  'dwl: compositor hosting the greeter (utumno greeter)'
   'xorg-xinit: X11 sessions from the greeter (startx)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")

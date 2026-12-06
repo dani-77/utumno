@@ -170,7 +170,7 @@ that card empty.
 `greeter/` is an optional native login screen for
 [greetd](https://github.com/kennylevinsen/greetd), with the same look as the rest of
 Utumno. Setting it up touches your system's login configuration, so it's a manual
-step — see [greeter/README.md](greeter/README.md).
+step: point greetd at `utumno greeter` — see [greeter/README.md](greeter/README.md).
 
 ### Changing your wallpaper
 
