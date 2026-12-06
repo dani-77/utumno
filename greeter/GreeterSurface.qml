@@ -36,6 +36,7 @@ Rectangle {
     signal rebootRequested
 
     property bool sessionMenuOpen: false
+    readonly property int powerGap: 28
 
     color: colBg
 
@@ -114,7 +115,9 @@ Rectangle {
         anchors {
             horizontalCenter: parent.horizontalCenter
             top: parent.verticalCenter
-            topMargin: 30
+            // 30px under the middle, unless the power row underneath
+            // wouldn't fit on a short screen (e.g. 768px tall).
+            topMargin: Math.min(30, root.height / 2 - card.height - root.powerGap - powerRow.implicitHeight - 24)
         }
         width: 380
         implicitHeight: cardLayout.implicitHeight + 48
@@ -420,23 +423,23 @@ Rectangle {
         onClicked: root.sessionMenuOpen = false
     }
 
-    // ── Power controls (bottom-left) ─────────────────────
-    // Kept just under the logo's bottom edge (48px margin, 180px tall —
-    // see GreeterBackdrop.qml) rather than overlapping it: margin + size
-    // here stays comfortably under 48.
+    // ── Power controls (centred under the login card) ────
+    // Same look as before (rounded squares, red power-off, blue
+    // reboot), at pmMac's size and spacing. Primary screen only.
     RowLayout {
+        id: powerRow
         anchors {
-            left: parent.left
-            bottom: parent.bottom
-            margins: 14
+            horizontalCenter: parent.horizontalCenter
+            top: card.bottom
+            topMargin: root.powerGap
         }
-        spacing: 6
+        spacing: 34
         visible: root.isPrimaryScreen
 
         Rectangle {
-            implicitWidth: 30
-            implicitHeight: 30
-            radius: 8
+            implicitWidth: 44
+            implicitHeight: 44
+            radius: 12
             color: poweroffMa.containsMouse ? Qt.alpha(root.colRed, 0.2) : Qt.darker(root.colBg, 1.15)
             border.color: root.colMuted
             border.width: 1
@@ -445,7 +448,7 @@ Rectangle {
                 anchors.centerIn: parent
                 text: "󰐥"
                 font.family: "Symbols Nerd Font"
-                font.pixelSize: root.fsize
+                font.pixelSize: 20
                 color: root.colRed
             }
 
@@ -458,9 +461,9 @@ Rectangle {
         }
 
         Rectangle {
-            implicitWidth: 30
-            implicitHeight: 30
-            radius: 8
+            implicitWidth: 44
+            implicitHeight: 44
+            radius: 12
             color: rebootMa.containsMouse ? Qt.darker(root.colBg, 1.05) : Qt.darker(root.colBg, 1.15)
             border.color: root.colMuted
             border.width: 1
@@ -469,7 +472,7 @@ Rectangle {
                 anchors.centerIn: parent
                 text: "󰜉"
                 font.family: "Symbols Nerd Font"
-                font.pixelSize: root.fsize
+                font.pixelSize: 20
                 color: root.colBlue
             }
 
