@@ -103,7 +103,9 @@ PanelWindow {
 
             Cpu {}
             Ram {}
-            Volume {}
+            Volume {
+                osd: bar.osd
+            }
             Network {
                 terminal: bar.appLauncher ? bar.appLauncher.terminal : "alacritty"
             }
