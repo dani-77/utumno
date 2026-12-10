@@ -189,10 +189,17 @@ Scope {
                 onStatusChanged: {
                     if (status !== FolderListModel.Ready)
                         return;
+                    // A folder that doesn't exist lists the working
+                    // directory instead, so keep only files from this one.
+                    // Collapse repeated slashes: XDG_DATA_DIRS entries may
+                    // end in "/", but filePath comes back normalised.
+                    const prefix = (modelData.dir + "/").replace(/\/+/g, "/");
                     for (let i = 0; i < count; i++) {
-                        let fp = get(i, "filePath");
+                        let fp = String(get(i, "filePath"));
                         if (fp.startsWith("file://"))
-                            fp = fp.substring(7);
+                            fp = decodeURIComponent(fp.substring(7));
+                        if (!fp.startsWith(prefix))
+                            continue;
                         root._loadDesktopFile(fp, modelData.type);
                     }
                 }
