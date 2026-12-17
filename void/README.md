@@ -27,8 +27,11 @@ cp -r void/srcpkgs/utumno /path/to/void-packages/srcpkgs/
 ```
 cd /path/to/void-packages
 ./xbps-src pkg utumno
-sudo xbps-install --repository=hostdir/binpkgs -R utumno
+sudo xbps-install --repository=hostdir/binpkgs/d77 utumno
 ```
+
+The template sets `repository=d77`, so the package lands in the `d77`
+subfolder of `hostdir/binpkgs`.
 
 This installs Utumno to `/usr/share/quickshell/utumno`, picked up by
 `qs -c utumno` the same way as the manual `~/.config/quickshell/utumno`
@@ -63,3 +66,6 @@ compositor.
   sudo xbps-install -S
   sudo xbps-install utumno
   ```
+
+  On musl, use `https://sourceforge.net/projects/d77void/files/d77void-musl`
+  as the repository instead.
