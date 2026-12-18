@@ -28,7 +28,7 @@ Rectangle {
     property color colBlue:   "#7aa2f7"
     property color colPurple: "#bb9af7"
     property color colRed:    "#f7768e"
-    property string font:     "JetBrains Mono"
+    property string font:     "JetBrainsMono Nerd Font"
     property int    fsize:    13
 
     signal loginRequested
