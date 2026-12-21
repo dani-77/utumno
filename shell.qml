@@ -211,10 +211,6 @@ ShellRoot {
         function reload(): void {
             Qt.callLater(() => Quickshell.reload(true));
         }
-
-        function toggle(): void {
-            // placeholder para futuros popups (launcher, control center...)
-        }
     }
 
     // OSD IPC (volume via ALSA + brightness via brightnessctl).

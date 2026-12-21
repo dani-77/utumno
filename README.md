@@ -75,9 +75,9 @@ your screen.
 
 Once it's running, everything is driven from the bar or a few keyboard shortcuts.
 
-On the bar (left to right): a **launcher** button to open apps, an **AI** button to open
-the chat popup, then the clock, weather, CPU/RAM, volume, network and battery — and a
-**power** button on the right to suspend, reboot, log out or shut down.
+On the bar (left to right): the **launcher** button and the workspaces; the weather and
+clock in the center; then CPU/RAM, volume, network, battery and a **power** button to
+suspend, reboot, log out or shut down.
 
 Click CPU or RAM to toggle the centered Eww system monitor. It uses `dgop` for data (or `atop` where there is no `dgop`) and the shared Matugen palette. The packages install `eww` and a backend (`atop` on Void, `dgop` on Arch); the Makefile carries the `monitor/` script and configuration with the shell.
 
