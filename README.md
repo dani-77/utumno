@@ -76,8 +76,13 @@ your screen.
 Once it's running, everything is driven from the bar or a few keyboard shortcuts.
 
 On the bar (left to right): the **launcher** button and the workspaces; the weather and
-clock in the center; then CPU/RAM, volume, network, battery and a **power** button to
+clock in the center; then the tray, CPU/RAM, volume, network, battery and a **power** button to
 suspend, reboot, log out or shut down.
+
+Programs with a StatusNotifier icon appear in the tray. Left click activates the program,
+middle click runs its secondary action and right click opens its menu. Icons that only use
+the older XEmbed protocol are not shown. If icons are missing, set `QS_ICON_THEME` to your
+icon theme before starting Utumno.
 
 Click CPU or RAM to toggle the centered Eww system monitor. It uses `dgop` for data (or `atop` where there is no `dgop`) and the shared Matugen palette. The packages install `eww` and a backend (`atop` on Void, `dgop` on Arch); the Makefile carries the `monitor/` script and configuration with the shell.
 

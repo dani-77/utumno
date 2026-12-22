@@ -9,6 +9,7 @@ PanelWindow {
     property var appLauncher
     property var sessionMenu
     property var osd
+    property var trayMenu
     property string compositor: "generic"
 
     anchors {
@@ -101,6 +102,11 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Cfg.Colors.gap
 
+            Tray {
+                // The bar floats a gap away from the screen edge.
+                onMenuRequested: (item, center) => bar.trayMenu
+                    && bar.trayMenu.openFor(item, bar.screen, center + Cfg.Colors.gap)
+            }
             Cpu {}
             Ram {}
             Volume {

@@ -49,7 +49,12 @@ ShellRoot {
         wallpaperDir: Quickshell.env("HOME") + "/Wallpaper"
     }
 
-    // One bar per monitor; the popups (launcher, session menu, OSD) stay
+    // Menu of the bar's tray icons, opened with a right click.
+    Modules.TrayMenu {
+        id: trayMenuPopup
+    }
+
+    // One bar per monitor; the popups (launcher, session menu, OSD, tray menu) stay
     // single and are shared by every bar. Their ids must not match the Bar
     // properties they're bound to: inside a Variants delegate, `osd: osd`
     // resolves to the Bar's own (empty) property, not the id, which left
@@ -63,6 +68,7 @@ ShellRoot {
             appLauncher: launcherPopup
             sessionMenu: sessionPopup
             osd: osdPopup
+            trayMenu: trayMenuPopup
             compositor: root.compositor
         }
     }
