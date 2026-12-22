@@ -43,6 +43,9 @@ Floating top bar (`modules/Bar.qml`, rounded corners, gap from screen edges) wit
   15 min, shown left of the clock (ported from quickshell-d77's Dashboard). The fuller
   `?format=3` line (location + condition + temp) is fetched alongside it and shown as
   a tooltip below the bar on hover.
+- `Tray.qml` / `TrayMenu.qml` — StatusNotifier icons via `Quickshell.Services.SystemTray`,
+  ported from ATG. The menu is a full-screen layer-shell surface shared by every bar, so
+  a click anywhere outside it closes it; submenus replace the list.
 - `Cpu.qml` / `Ram.qml` — usage % polled from `/proc/stat` / `/proc/meminfo`
 - `Volume.qml` — ALSA volume/mute via `amixer` (this setup runs plain PulseAudio,
   not PipeWire, so volume is read through ALSA rather than
@@ -228,6 +231,8 @@ utumno/
 │   ├── WorkspacesSway.qml    # Sway workspaces via Quickshell.I3
 │   ├── Clock.qml
 │   ├── Weather.qml           # wttr.in condition icon + temperature
+│   ├── Tray.qml              # StatusNotifier icons
+│   ├── TrayMenu.qml          # right click menu of the tray icons
 │   ├── Cpu.qml               # /proc/stat polling
 │   ├── Ram.qml               # /proc/meminfo polling
 │   ├── Volume.qml            # amixer (ALSA)
